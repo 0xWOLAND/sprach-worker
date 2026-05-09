@@ -3,6 +3,14 @@ import wasm from "diamond-types-web/dt_bg.wasm"
 
 await init(wasm)
 
+const cors = {
+	headers: {
+		"Access-Control-Allow-Origin": "*",
+		"Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+		"Access-Control-Allow-Headers": "docid, content-type",
+	},
+}
+
 export class Doc {
 	constructor(state, env) {
 		this.state = state
@@ -63,17 +71,21 @@ export class Doc {
 
 export default {
 	async fetch(request, env) {
+		if (request.method === "OPTIONS") {
+			return new Response(null, cors)
+		}
+
 		const url = new URL(request.url)
 
 		if (url.pathname === "/create") {
 			const id = crypto.randomUUID()
 			const stub = env.DOC.get(env.DOC.idFromName(id))
 			await stub.fetch("http://doc/init")
-			return Response.json({ docid: id })
+			return Response.json({ docid: id }, cors)
 		}
 
-		const id = request.headers.get("docid")
-		if (!id) return Response.json({ error: "missing docid" }, { status: 400 })
+		const id = request.headers.get("docid") ?? url.searchParams.get("docid")
+		if (!id) return Response.json({ error: "missing docid" }, { status: 400, ...cors })
 
 		const stub = env.DOC.get(env.DOC.idFromName(id))
 		return stub.fetch(request)
