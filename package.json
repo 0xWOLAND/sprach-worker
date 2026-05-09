@@ -9,11 +9,13 @@
 		"test": "vitest"
 	},
 	"devDependencies": {
-		"@cloudflare/vitest-pool-workers": "^0.12.4",
-		"vitest": "~3.2.0",
-		"wrangler": "^3.101.0"
+		"@cloudflare/vitest-pool-workers": "^0.12.21",
+		"diamond-types-node": "^1.0.2",
+		"vitest": "~3.2.4",
+		"wrangler": "^3.114.17"
 	},
 	"dependencies": {
-		"diamond-types-node": "^1.0.2"
+		"diamond-types-web": "^1.0.2",
+		"ws": "^8.20.0"
 	}
 }

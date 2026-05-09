@@ -2,3 +2,12 @@ name = "sprach-worker"
 main = "src/index.js"
 compatibility_date = "2025-07-18"
 observability = { enabled = true }
+
+
+[[durable_objects.bindings]]
+name = "DOC"
+class_name = "Doc"
+
+[[migrations]]
+tag = "v1"
+new_classes = ["Doc"]
